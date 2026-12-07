@@ -129,23 +129,23 @@ export default function LandingPage() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <header className="px-4 lg:px-6 h-16 flex items-center border-b bg-background shadow-sm sticky top-0 z-50">
-        <Link href="/" className="flex items-center justify-center" prefetch={false}>
+      <header className="px-3 sm:px-4 lg:px-6 h-16 flex items-center gap-2 border-b bg-background shadow-sm sticky top-0 z-50">
+        <Link href="/" className="flex items-center justify-center min-w-0 shrink" prefetch={false}>
           <img
             src="https://imgur.com/F8fyOmc.png"
             alt="TaskFlow AI"
-            className="h-24 w-56 max-w-[340px] object-contain"
+            className="h-12 w-32 sm:h-16 sm:w-44 md:h-24 md:w-56 max-w-[340px] object-contain"
           />
           <span className="sr-only">TaskFlow AI</span>
         </Link>
-        <nav className="ml-auto flex gap-2 sm:gap-4 items-center">
-          <Link href="#features" className="text-sm font-medium hover:underline underline-offset-4 text-muted-foreground" prefetch={false}>
+        <nav className="ml-auto flex gap-1.5 sm:gap-4 items-center shrink-0">
+          <Link href="#features" className="hidden md:inline text-sm font-medium hover:underline underline-offset-4 text-muted-foreground" prefetch={false}>
             Features
           </Link>
-          <Link href="#feature-details" className="text-sm font-medium hover:underline underline-offset-4 text-muted-foreground" prefetch={false}>
+          <Link href="#feature-details" className="hidden md:inline text-sm font-medium hover:underline underline-offset-4 text-muted-foreground" prefetch={false}>
             Details
           </Link>
-          <Link href="#pricing" className="text-sm font-medium hover:underline underline-offset-4 text-muted-foreground" prefetch={false}>
+          <Link href="#pricing" className="hidden md:inline text-sm font-medium hover:underline underline-offset-4 text-muted-foreground" prefetch={false}>
             Pricing
           </Link>
           {currentUser ? (
@@ -153,9 +153,9 @@ export default function LandingPage() {
              <Link href="/dashboard" prefetch={false}>
                 <Button size="sm" variant="outline">Dashboard</Button>
               </Link>
-             <Button size="sm" onClick={handleLogout}>
-              <LogOut className="mr-2 h-4 w-4" />
-              Log Out
+             <Button size="sm" onClick={handleLogout} aria-label="Log out">
+              <LogOut className="h-4 w-4 sm:mr-2" />
+              <span className="hidden sm:inline">Log Out</span>
             </Button>
             </>
           ) : (
