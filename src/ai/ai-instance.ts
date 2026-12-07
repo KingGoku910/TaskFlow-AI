@@ -1,6 +1,6 @@
 // Server-only AI instance to prevent client-side imports
 import {genkit} from 'genkit';
-import {googleAI} from '@genkit-ai/googleai';
+import {googleAI} from '@genkit-ai/google-genai';
 
 // Ensure this module only runs on the server
 if (typeof window !== 'undefined') {

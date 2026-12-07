@@ -5,13 +5,6 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  experimental: {
-    // Keep Webpack config as fallback for now
-    cache: true,
-  },
   turbopack: {},
   async headers() {
     return [

@@ -2,7 +2,7 @@ import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
 
-// Helper function to create Supabase client with proper cookies handling for Next.js 15
+// Helper function to create Supabase client with proper cookies handling for Next.js
 async function createSupabaseClient() {
   const cookieStore = await cookies();
   
@@ -40,7 +40,7 @@ async function createSupabaseClient() {
 // GET /api/analytics/[id] - Fetch specific analytics entry
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const supabase = await createSupabaseClient();
@@ -52,7 +52,7 @@ export async function GET(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { id } = params;
+    const { id } = await params;
 
     // Get specific analytics entry
     const { data: analytics, error: analyticsError } = await supabase
@@ -80,7 +80,7 @@ export async function GET(
 // PUT /api/analytics/[id] - Update analytics entry
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const supabase = await createSupabaseClient();
@@ -92,7 +92,7 @@ export async function PUT(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { id } = params;
+    const { id } = await params;
     const body = await request.json();
     const { data: analyticsData } = body;
 
@@ -131,7 +131,7 @@ export async function PUT(
 // DELETE /api/analytics/[id] - Delete analytics entry
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const supabase = await createSupabaseClient();
@@ -143,7 +143,7 @@ export async function DELETE(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { id } = params;
+    const { id } = await params;
 
     // Delete analytics entry
     const { error: deleteError } = await supabase
