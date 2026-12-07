@@ -79,7 +79,6 @@
     "@types/react-dom": "^18",
     "autoprefixer": "^10.4.21",
     "genkit-cli": "^1.6.1",
-    "next": "^15.0.0-canary.129",
     "postcss": "^8",
     "postcss-merge-rules": "^7.0.5",
     "supabase": "^2.30.4",
