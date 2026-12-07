@@ -2,7 +2,6 @@
 'use server';
 
 import { createClient } from '@/utils/supabase/server';
-import { createServiceClient } from '@/utils/supabase/service';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 
@@ -29,6 +28,7 @@ export type FormState = {
   type: 'success' | 'error';
   fields?: Record<string, string>;
   issues?: string[];
+  redirectToDashboard?: boolean;
 } | null;
 
 
@@ -48,33 +48,14 @@ export async function signUpWithEmailPassword(prevState: FormState | null, formD
 
   try {
     const supabase = await createClient();
-    
-    // Check if username already exists first
-    const { data: existingUser, error: checkError } = await supabase
-      .from('users')
-      .select('username')
-      .eq('username', username)
-      .maybeSingle();
-
-    if (checkError && checkError.code !== 'PGRST116') {
-      console.error('Error checking username:', checkError);
-      return {
-        message: "Error checking username availability.",
-        type: 'error'
-      };
-    }
-
-    if (existingUser) {
-      return {
-        message: "Username already taken. Please choose a different username.",
-        type: 'error'
-      };
-    }
 
     // Create the auth user
     const { data: authData, error: authError } = await supabase.auth.signUp({
       email,
       password,
+      options: {
+        data: { username },
+      },
     });
 
     if (authError) {
@@ -92,32 +73,17 @@ export async function signUpWithEmailPassword(prevState: FormState | null, formD
       };
     }
 
-    // Create user profile with username - use service role for this operation
-    const serviceSupabase = createServiceClient();
-    const { error: profileError } = await serviceSupabase
-      .from('users')
-      .insert([{
-        id: authData.user.id,
-        email: authData.user.email || email,
-        username: username,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-        tutorial_completed: false,
-        profile_data: {}
-      }]);
-
-    if (profileError) {
-      console.error('Profile creation error:', profileError);
+    if (authData.session) {
       return {
-        message: "Account created but profile setup failed. Please contact support.",
-        type: 'error'
+        message: "Account created successfully! Redirecting to dashboard...",
+        type: 'success',
+        redirectToDashboard: true,
       };
     }
 
-    // Success - redirect will be handled by the auth callback
-    return { 
-      message: "Account created successfully! Redirecting to dashboard...", 
-      type: 'success' 
+    return {
+      message: "Signup request received. If email confirmation is enabled, check your inbox before signing in.",
+      type: 'success',
     };
 
   } catch (error: any) {

@@ -61,11 +61,12 @@ export default function AuthPage() {
       toast({ title: "Sign Up Failed", description: signUpState.message, variant: "destructive" });
     }
     if (signUpState?.type === 'success') {
-      toast({ title: "Sign Up Successful", description: "Redirecting to dashboard..." });
-      // Redirect to dashboard after successful signup
-      setTimeout(() => {
-        router.push('/dashboard');
-      }, 1000);
+      toast({ title: "Sign Up Successful", description: signUpState.message });
+      if (signUpState.redirectToDashboard) {
+        setTimeout(() => {
+          router.push('/dashboard');
+        }, 1000);
+      }
     }
   }, [signUpState, toast, router]);
 
@@ -97,9 +98,11 @@ export default function AuthPage() {
         return;
       }
 
-      if (data.user) {
-        // Redirect to session refresh page to ensure proper authentication
+      if (data.session) {
         window.location.href = '/refresh-session';
+      } else {
+        setSignInError('Sign in did not create an active session. Please try again.');
+        setIsSigningIn(false);
       }
     } catch (error: any) {
       setSignInError(error.message || "Sign in failed. Please check your credentials.");
