@@ -107,10 +107,10 @@ file_size_limit = "50MiB"
 enabled = true
 # The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
 # in emails.
-site_url = "https://taskflow-ai.innovatex-ai.net"
+site_url = "https://taskflow-ai.innovatex-ai.tech"
 # A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
 additional_redirect_urls = [
-	"https://taskflow-ai.innovatex-ai.net",
+	"https://taskflow-ai.innovatex-ai.tech",
 	"http://localhost:9000",
 	"http://127.0.0.1:9000"
 ]
@@ -179,7 +179,7 @@ host = "env(SMTP_HOST)"  # Your SMTP host
 port = 587                # SMTP port (e.g., 587 for TLS)
 user = "env(SMTP_USER)"  # SMTP user (environment variable)
 pass = "env(SMTP_PASS)"  # SMTP password (environment variable)
-admin_email = "ryno@innovatex-ai.net"
+admin_email = "ryno@innovatex-ai.tech"
 sender_name = "Innova-TEX AI"
 
 # Uncomment to customize email template
