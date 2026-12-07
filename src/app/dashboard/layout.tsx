@@ -5,7 +5,7 @@ import { ErrorBoundary } from '@/components/common/error-boundary';
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Sun, Moon, PanelLeft, Settings, UserCircle, LogOut, ChevronDown } from 'lucide-react';
+import { Sun, Moon, PanelLeft, Settings, UserCircle, LogOut, ChevronDown, Home } from 'lucide-react';
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarFooter, SidebarInset } from '@/components/ui/sidebar';
 import { SidebarNav } from '@/components/dashboard/sidebar-nav';
 import { AppLogoSvg } from '@/components/common/AppLogoSvg';
@@ -71,18 +71,20 @@ export default function DashboardLayout({
 
   return (
     <SidebarProvider defaultOpen style={sidebarStyle}>
-      <div id="dashboard-root" className="dashboard-container flex flex-col h-screen w-full">
-        <header id="dashboard-header" className="dashboard-header px-4 lg:px-6 h-[10vh] flex items-center border-b bg-background shadow-sm sticky top-0 z-50 w-full">
-          <Link href="/dashboard" className="dashboard-logo-link flex items-center justify-center" prefetch={false}>
+      <div id="dashboard-root" className="dashboard-container flex flex-col h-[100dvh] w-full overflow-x-hidden">
+        <header id="dashboard-header" className="dashboard-header px-3 sm:px-4 lg:px-6 h-14 md:h-[10vh] md:min-h-16 shrink-0 flex items-center gap-2 border-b bg-background shadow-sm sticky top-0 z-50 w-full">
+          {/* Mobile-only menu button: the sidebar becomes a slide-out drawer below 768px */}
+          <SidebarTrigger className="md:hidden h-10 w-10 shrink-0" aria-label="Open navigation menu" />
+          <Link href="/dashboard" className="dashboard-logo-link flex items-center justify-center min-w-0" prefetch={false}>
             <img
               src="https://imgur.com/F8fyOmc.png"
               alt="TaskFlow AI Dashboard"
-              className="h-24 w-56 max-w-[340px] object-contain"
+              className="h-10 w-32 sm:h-12 sm:w-40 md:h-24 md:w-56 max-w-[340px] object-contain"
             />
             <span className="sr-only">TaskFlow AI Dashboard</span>
           </Link>
-          <nav id="dashboard-top-nav" className="dashboard-top-navigation ml-auto flex gap-2 sm:gap-4 items-center">
-            <Link href="/" prefetch={false}>
+          <nav id="dashboard-top-nav" className="dashboard-top-navigation ml-auto flex gap-1 sm:gap-4 items-center shrink-0">
+            <Link href="/" prefetch={false} className="hidden sm:inline-flex">
               <Button variant="outline" size="sm" className="landing-page-button">Landing Page</Button>
             </Link>
             <Button 
@@ -109,6 +111,14 @@ export default function DashboardLayout({
               </SidebarMenu>
               <SidebarFooter className="dashboard-sidebar-footer mt-auto">
                 <SidebarMenu>
+                  <SidebarMenuItem className="md:hidden">
+                    <Link href="/" prefetch={false}>
+                      <SidebarMenuButton aria-label="Landing Page" className="landing-menu-button">
+                        <Home className="h-5 w-5" />
+                        <span className="sidebar-menu-button-text">Landing Page</span>
+                      </SidebarMenuButton>
+                    </Link>
+                  </SidebarMenuItem>
                   <SidebarMenuItem>
                     <Link href="/dashboard/settings">
                       <SidebarMenuButton tooltip="Settings" aria-label="Settings" className="settings-menu-button">
@@ -151,7 +161,7 @@ export default function DashboardLayout({
             </SidebarContent>
           </Sidebar>
           <SidebarInset>
-            <main id="dashboard-main-content" className="relative flex min-h-0 flex-1 flex-col bg-background overflow-visible px-2 py-4" style={{ height: '90%' }}>
+            <main id="dashboard-main-content" className="relative flex min-h-0 flex-1 flex-col bg-background overflow-y-auto overflow-x-hidden md:overflow-visible px-2 py-3 sm:py-4">
               <ErrorBoundary>
                 {children}
               </ErrorBoundary>
@@ -168,8 +178,8 @@ export default function DashboardLayout({
             </main>
           </SidebarInset>
         </div>
-        <footer id="dashboard-footer" className="dashboard-footer flex flex-col gap-2 sm:flex-row py-2 h-[5vh] w-full shrink-0 items-center justify-center px-4 md:px-6 border-t bg-accent">
-          <p className="footer-copyright text-xs text-accent-foreground">&copy; {new Date().getFullYear()} TaskFlow AI By Innova-TEX AI. All rights reserved.</p>
+        <footer id="dashboard-footer" className="dashboard-footer flex py-2 md:h-[5vh] w-full shrink-0 items-center justify-center px-4 md:px-6 border-t bg-accent">
+          <p className="footer-copyright text-[11px] sm:text-xs text-center text-accent-foreground">&copy; {new Date().getFullYear()} TaskFlow AI By Innova-TEX AI. All rights reserved.</p>
         </footer>
       </div>
     </SidebarProvider>

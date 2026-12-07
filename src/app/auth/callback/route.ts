@@ -6,6 +6,13 @@ export async function GET(request: NextRequest) {
   const requestUrl = new URL(request.url);
   const code = requestUrl.searchParams.get('code');
   const type = requestUrl.searchParams.get('type');
+  const errorDescription = requestUrl.searchParams.get('error_description');
+
+  if (errorDescription) {
+    return NextResponse.redirect(
+      `${requestUrl.origin}/auth?error=${encodeURIComponent(errorDescription)}`
+    );
+  }
 
   if (code) {
     const supabase = await createClient();
@@ -13,6 +20,8 @@ export async function GET(request: NextRequest) {
     
     if (error) {
       console.error('Auth callback error:', error);
+      // Common cause: the link was opened in a different browser/device than the
+      // one used to sign up. The email is still confirmed, so ask them to sign in.
       return NextResponse.redirect(`${requestUrl.origin}/auth?error=callback_error`);
     }
 

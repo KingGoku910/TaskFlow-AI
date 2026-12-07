@@ -53,18 +53,29 @@ export default function AuthPage() {
 
   useEffect(() => {
     setIsClient(true);
-    // Supabase Auth: No need for onAuthStateChanged, use session directly
-  }, [router]);
+    const authError = new URLSearchParams(window.location.search).get('error');
+    if (authError) {
+      setSignInError(
+        authError === 'callback_error'
+          ? "We couldn't finish signing you in from that link. If you just confirmed your email, please sign in below."
+          : authError
+      );
+    }
+  }, []);
 
   useEffect(() => {
     if (signUpState?.type === 'error') {
       toast({ title: "Sign Up Failed", description: signUpState.message, variant: "destructive" });
     }
     if (signUpState?.type === 'success') {
+      if (signUpState.fields?.requiresConfirmation) {
+        // Email confirmation is required before a session exists.
+        toast({ title: "Confirm your email", description: signUpState.message });
+        return;
+      }
       toast({ title: "Sign Up Successful", description: "Redirecting to dashboard..." });
-      // Redirect to dashboard after successful signup
       setTimeout(() => {
-        router.push('/dashboard');
+        window.location.href = '/dashboard';
       }, 1000);
     }
   }, [signUpState, toast, router]);
@@ -110,7 +121,10 @@ export default function AuthPage() {
   const handleOAuthSignIn = async (providerName: 'google' | 'github') => {
     try {
       const supabase = createClient();
-      const { error } = await supabase.auth.signInWithOAuth({ provider: providerName });
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: providerName,
+        options: { redirectTo: `${window.location.origin}/auth/callback` },
+      });
       if (error) {
         toast({ title: "OAuth Sign In Failed", description: error.message || "Failed to sign in with provider.", variant: "destructive" });
       }
@@ -308,6 +322,13 @@ export default function AuthPage() {
                             </ul>
                         )}
                     </AlertDescription>
+                </Alert>
+              )}
+              {signUpState?.type === 'success' && signUpState.fields?.requiresConfirmation && (
+                <Alert>
+                  <Mail className="h-4 w-4" />
+                  <AlertTitle>Check your inbox</AlertTitle>
+                  <AlertDescription>{signUpState.message}</AlertDescription>
                 </Alert>
               )}
               <SubmitButton pendingText="Signing Up...">Create Account</SubmitButton>

@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
+import { useEffect, useRef } from 'react';
+import { SidebarMenuItem, SidebarMenuButton, useSidebar } from '@/components/ui/sidebar';
 import { LayoutDashboard, Brain, ClipboardList, BarChart3, Mic, CreditCard } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -17,6 +18,16 @@ const menuItems = [
 
 export function SidebarNav() {
 	const pathname = usePathname();
+	const { isMobile, setOpenMobile } = useSidebar();
+	const initialPath = useRef(pathname);
+
+	// Close the mobile drawer once the user navigates to another page.
+	useEffect(() => {
+		if (isMobile && pathname !== initialPath.current) {
+			setOpenMobile(false);
+		}
+		initialPath.current = pathname;
+	}, [pathname, isMobile, setOpenMobile]);
 
 	return (
 		<nav
