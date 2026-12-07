@@ -554,7 +554,7 @@ export default function BillingDashboard() {
                 </ul>
                 <Button 
                   className="w-full"
-                  onClick={() => window.open('mailto:ryno@innovatex-ai.net?subject=Enterprise Plan Inquiry')}
+                  onClick={() => window.open('mailto:ryno@innovatex-ai.tech?subject=Enterprise Plan Inquiry')}
                 >
                   Contact Sales
                 </Button>
