@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
+import Script from 'next/script';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from "@/components/ui/toaster";
@@ -38,6 +39,16 @@ export default function RootLayout({
           GeistMono.variable
         )}
       >
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-P2BP8Q186S"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-P2BP8Q186S');`}
+        </Script>
         {children}
         <Toaster />
       </body>
